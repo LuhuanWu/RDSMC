@@ -39,8 +39,7 @@ rdsmc/
 │   ├── rdsmc/              # RDSMC sampler and utilities
 │   │   ├── rdsmc_sampler.py    # Main RDSMC sampler with callback support
 │   │   └── resample.py         # Resampling utilities
-│   ├── diffusion/          # Diffusion models and noisers
-│   │   ├── diffusion.py
+│   ├── diffusion/          # Diffusion noisers
 │   │   └── noiser.py
 │   ├── posterior_sampler/  # SMC, MCMC, and continual AIS samplers
 │   │   ├── smc.py
@@ -60,7 +59,9 @@ rdsmc/
 │   │   ├── experiment/     # Experiment-specific configs
 │   │   ├── target/         # Target distribution configs
 │   │   ├── noiser/         # Noiser configs
-│   │   └── ...
+│   │   ├── wandb/          # Weights & Biases configs
+│   │   ├── sampling_rdsmc.yaml  # Base RDSMC config
+│   │   └── sampling_ais.yaml    # Base AIS config
 │   └── data/               # Dataset files
 └── pyproject.toml          # Package configuration
 ```
