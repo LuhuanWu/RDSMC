@@ -1,0 +1,27 @@
+# @package _global_
+
+defaults:
+  - override /target: gmm
+
+target:
+  dimensionality: 2
+
+wandb:
+  project: ais-gmm${target.dimensionality}d
+
+ais:  
+  n_annealing_steps: 100
+  n_mcmc_steps_per_transition: 50
+
+  step_size: 1 # 0.05
+  adaptive_step_size: true
+
+  proposal_scale: 1
+
+  ess_threshold: 0
+
+
+sampling:
+  batch_size: 4096
+
+exp_seed: 20

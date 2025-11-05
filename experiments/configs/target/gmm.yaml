@@ -1,0 +1,8 @@
+_target_: target.gmm.GMM
+dimensionality: 2
+n_mixes: 2
+loc_scaling: 40.0
+log_var_scaling: 1
+seed: 0
+weights: [0.1,0.9]
+val_seed: 200

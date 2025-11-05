@@ -1,0 +1,51 @@
+# @package _global_
+
+defaults:
+  - override /target: gmm
+  - override /noiser: vpnoiser
+
+target:
+  dimensionality: 2
+
+wandb:
+  project: rdsmc-gmm2d
+      
+score_approx:
+  ais:
+    n_is: 100
+    verbose: false
+
+    n_annealing_steps: 50
+    n_mcmc_steps_per_transition: 1
+    ess_threshold: 0.0
+
+    step_size: 1.0
+    adaptive_step_size: true
+
+    # proposal related
+    proposal_use_xt: false
+    proposal_loc_abs_max: null
+    proposal_scale_max: 10
+    use_true_proposal: false
+    use_target_scale: false  # whether to use the approximate target scale to inform AIS proposal
+
+  use_target_score_final_iter: false
+  max_score_norm: null
+  score_estimator: dsi
+
+# extra configs
+sampling:
+  n_timesteps: 100
+  tmax: 0.99
+  tmin: 0.00
+  batch_size: 4096
+  schedule: 'uniform'
+
+  smc:
+    ess_threshold: 0.3
+    start_twisting_t: 0.2
+    use_same_variance: false # whether to use the same variance for proposal and target, used when forward_use_exact is false
+
+  forward_use_exact: true
+
+exp_seed: 20

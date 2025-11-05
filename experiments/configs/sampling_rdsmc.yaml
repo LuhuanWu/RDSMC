@@ -1,0 +1,20 @@
+# order of defaults determines the order in which configs override each other
+defaults:
+
+  - _self_
+  - wandb: wandb  
+  - target: gmm
+  - noiser: vpnoiser
+  - experiment: rdsmc_gmm2d
+
+hydra:
+  run:
+    dir: .
+
+
+save_samples: false
+plot_every: null # 10 # plot at intermediate iterations
+log_every: null # 10 # log metrics at intermediate iterations
+print_every: 10 # print iteration number
+
+DEBUG: false

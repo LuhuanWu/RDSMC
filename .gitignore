@@ -1,0 +1,30 @@
+*.log
+*.out
+*.err
+
+# ignore wandb, outputs, and .hydra
+wandb/
+outputs/
+.hydra/
+
+# ignore .egg-info
+*.egg-info/
+
+# ignore __pycache__
+__pycache__/
+
+# ignore .DS_Store
+.DS_Store
+
+# ignore images
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tiff
+*.ico
+*.webp
+
+# ignore pkl files
+*.pkl

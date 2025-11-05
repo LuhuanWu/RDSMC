@@ -1,0 +1,19 @@
+# order of defaults determines the order in which configs override each other
+defaults:
+
+  - _self_
+  - wandb: wandb  
+  - target: funnel
+  - experiment: ais_gmm
+
+hydra:
+  run:
+    dir: .
+
+ais:
+  use_target_scale: false
+
+save_samples: false
+plot_every: 10
+
+DEBUG: false

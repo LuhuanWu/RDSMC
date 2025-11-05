@@ -1,0 +1,55 @@
+# @package _global_
+
+defaults:
+  - override /target: ionosphere
+  - override /noiser: vpnoiser
+
+wandb:
+  project: rdsmc-ionosphere
+
+score_approx:
+  ais:
+    n_is: 10
+    verbose: false
+
+    initial_n_annealing_steps: null
+    initial_n_mcmc_steps_per_transition: null
+    initial_ess_threshold: null
+
+    n_annealing_steps: 10
+    n_mcmc_steps_per_transition: 1
+    ess_threshold: 0
+  
+    step_size: 0.05
+    adaptive_step_size: true
+
+    reinit_every: 1
+    stop_cont_t: 0 # if t<=stop_cont_t, reinit AIS
+
+    # proposal related
+    proposal_use_xt: true
+    proposal_loc_abs_max: null
+    proposal_scale_max: 10
+    use_true_proposal: false
+    use_target_scale: false  # whether to use the approximate target scale to inform AIS proposal
+
+  use_target_score_final_iter: true
+  max_score_norm: 20
+  score_estimator: dsi
+
+sampling:
+  n_timesteps: 100
+  tmax: 0.99
+  tmin: 0.00
+  batch_size: 4096
+  schedule: 'uniform'
+
+  smc:
+    ess_threshold: 0.3
+    start_twisting_t: 0.5
+    use_same_variance: false # whether to use the same variance for proposal and target
+
+  forward_use_exact: true
+  last_step_is: false
+
+exp_seed: 20
